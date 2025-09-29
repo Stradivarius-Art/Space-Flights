@@ -11,15 +11,15 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthService
 {
-    public function register(AuthData $data): JsonResponse
+    public function register(array $data): JsonResponse
     {
         $user = User::query()->create([
-            'first_name' => $data->firstName,
-            'last_name' => $data->lastName,
-            'patronymic' => $data->patronymic,
-            'email' => $data->email,
-            'password' => $data->password,
-            'birth_date' => $data->birthDate
+            'first_name' => $data['first_name'],
+            'last_name' => $data['last_name'],
+            'patronymic' => $data['patronymic'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'birth_date' => $data['birth_date']
         ]);
 
         $userDataForResponse = [
@@ -27,25 +27,27 @@ class AuthService
             'email' => $user->email
         ];
 
-        $responseData = RegistrationResponseData::fromUser($userDataForResponse);
-
         return response()->json([
-            'data' => $responseData
+            'data' => [
+                'user' => $userDataForResponse,
+                'code' => 201,
+                'message' => 'Пользователь создан'
+            ]
         ], 201);
     }
 
-    public function login(LoginData $data): JsonResponse
+    public function login(array $data): JsonResponse
     {
-        $user = User::query()->where('email', $data->email)->first();
+        $user = User::query()->where('email', $data['email'])->first();
 
-        if (!$user || !Hash::check($data->password, $user->password)) {
+        if (!$user || !Hash::check($data['password'], $user->password)) {
             return \response()->json([
                 'message' => 'Login failed'
             ], 403);
         }
 
         $tokenResult = $user->createToken('Auth token');
-        $token = $tokenResult->accessToken;
+        $token = $tokenResult->plainTextToken;
 
         return \response()->json([
             'data' => [

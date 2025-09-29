@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Laravel\Scout\Searchable;
 
 /**
  * @property int $id
@@ -39,11 +38,13 @@ use Laravel\Scout\Searchable;
  * @method static \Illuminate\Database\Eloquent\Builder|LunarMission whereLunarModule($value)
  * @method static \Illuminate\Database\Eloquent\Builder|LunarMission whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder|LunarMission whereUpdatedAt($value)
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\CrewMember> $crewMembers
+ * @property-read int|null $crew_members_count
  * @mixin \Eloquent
  */
 class LunarMission extends Model
 {
-    use HasFactory, Searchable;
+    use HasFactory;
 
     /**
      * The attributes that are mass assignable.
@@ -64,17 +65,7 @@ class LunarMission extends Model
         'landing_site_longitude'
     ];
 
-    public function toSearchableArray(): array
-    {
-        return [
-            'name' => $this->name,
-            'launch_date' => $this->launch_date,
-            'landing_date' => $this->landing_date,
-            'landing_site_name' => $this->landing_site_name
-        ];
-    }
-
-    public function crew(): HasMany
+    public function crewMembers(): HasMany
     {
         return $this->hasMany(CrewMember::class);
     }

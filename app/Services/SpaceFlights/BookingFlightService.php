@@ -12,13 +12,13 @@ use Illuminate\Validation\ValidationException;
 
 class BookingFlightService
 {
-    public function create(BookingFlightData $data): JsonResponse
+    public function create(array $data): JsonResponse
     {
         SpaceFlight::query()->create([
-            'flight_number' => $data->flightNumber,
-            'destination' => $data->destination,
-            'launch_date' => $data->launchDate,
-            'seats_available' => $data->seatsAvailable
+            'flight_number' => $data['flight_number'],
+            'destination' => $data['destination'],
+            'launch_date' => $data['launch_date'],
+            'seats_available' => $data['seats_available']
         ]);
 
         return \response()->json([
@@ -31,19 +31,21 @@ class BookingFlightService
 
     public function show(): JsonResponse
     {
-        $spaceFlights = SpaceFlight::query()->get();
-
-
-        $results = BookingFlightData::collect($spaceFlights);
+        $results = SpaceFlight::select([
+            'flight_number',
+            'destination',
+            'launch_date',
+            'seats_available'
+        ])->get();
 
         return \response()->json([
             'data' => $results
         ]);
     }
 
-    public function booking(BookingFlightData $data): JsonResponse
+    public function booking(array $data): JsonResponse
     {
-        $flightNumber = $data->flightNumber;
+        $flightNumber = $data['flight_number'];
         $user = Auth()->user();
 
         try {

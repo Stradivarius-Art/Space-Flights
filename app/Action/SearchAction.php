@@ -11,7 +11,7 @@ class SearchAction
     public function __invoke(array $data): JsonResponse
     {
         $perPage = $data['perPage'] ?? 5;
-        $query = $data['searchTerm'] ?? '';
+        $query = $data['query'] ?? '';
         $page = $data['page'] ?? 1;
 
         $models = [

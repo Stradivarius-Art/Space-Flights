@@ -36,7 +36,9 @@ class Booking extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'booking_date'
+        'booking_date',
+        'user_id',
+        'space_flight_id'
     ];
 
     public function user(): BelongsTo

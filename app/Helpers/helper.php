@@ -1,6 +1,7 @@
 <?php
 
 use App\Data\LunarMission\LunarMissionResponseData;
+use App\Http\Resources\LunarMissionResource;
 use App\Models\CrewMember;
 use App\Models\LunarMission;
 use Laravel\Scout\Searchable;
@@ -12,13 +13,10 @@ function gettingSingleSearchEntity(array $models, int $perPage, string $query, i
     $results = collect();
 
     foreach ($models as $model) {
-        if (! in_array(Searchable::class, class_uses_recursive($model))) {
-            continue;
-        }
-        $modelResults = $model::search($query)->get();
+        $modelResults = $model::where('name', 'ILIKE', '%' . $query . '%')->get();
 
         if ($model === LunarMission::class) {
-            $modelResults->load('crew');
+            $modelResults->load('crewMembers');
         } elseif ($model === CrewMember::class) {
             $modelResults->load('lunarMission');
         }
@@ -30,7 +28,7 @@ function gettingSingleSearchEntity(array $models, int $perPage, string $query, i
 
     $formattedResults = $currentPageResults->map(function ($item) {
         if ($item instanceof LunarMission) {
-            return LunarMissionResponseData::fromModel($item);
+            return new LunarMissionResource($item);
         }
 
         if ($item instanceof CrewMember) {

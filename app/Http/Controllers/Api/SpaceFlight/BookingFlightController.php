@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\SpaceFlight;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Data\SpaceFlight\BookingFlightData;
+use App\Http\Requests\SpaceFlight\BookingFlightRequest;
 use App\Services\SpaceFlights\BookingFlightService;
 
 class BookingFlightController extends Controller
@@ -13,9 +14,9 @@ class BookingFlightController extends Controller
         private readonly BookingFlightService $service
     ) {}
 
-    public function createSpaceMission(BookingFlightData $data): JsonResponse
+    public function createSpaceMission(BookingFlightRequest $request): JsonResponse
     {
-        return $this->service->create($data);
+        return $this->service->create($request->toArray());
     }
 
     public function showSpaceMission(): JsonResponse
@@ -23,8 +24,8 @@ class BookingFlightController extends Controller
         return $this->service->show();
     }
 
-    public function bookingSpaceMission(BookingFlightData $data): JsonResponse
+    public function bookingSpaceMission(BookingFlightRequest $request): JsonResponse
     {
-        return $this->service->booking($data);
+        return $this->service->booking($request->toArray());
     }
 }

@@ -6,15 +6,16 @@ use App\Action\SearchAction;
 use App\Data\Search\SearchData;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Search\SearchRequest;
 
 class SearchController extends Controller
 {
-    public function search(SearchData $data, SearchAction $action): JsonResponse
+    public function search(SearchRequest $request, SearchAction $action): JsonResponse
     {
         $dataArray = [
-            'searchTerm' => $data->searchTerm,
-            'page' => $data->page,
-            'perPage' => $data->perPage,
+            'query' => $request->input('query'),
+            'page' => $request->input('page'),
+            'perPage' => $request->input('perPage'),
         ];
 
         return $action($dataArray);
