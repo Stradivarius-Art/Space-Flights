@@ -8,8 +8,9 @@ use App\Data\Auth\RegistrationResponseData;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
+use App\Contracts\AuthInterface;
 
-class AuthService
+class AuthService implements AuthInterface
 {
     public function register(array $data): JsonResponse
     {

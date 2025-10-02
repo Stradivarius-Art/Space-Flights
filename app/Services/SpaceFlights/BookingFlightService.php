@@ -9,8 +9,9 @@ use App\Models\Booking;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Contracts\BookingFlightInterface;
 
-class BookingFlightService
+class BookingFlightService implements BookingFlightInterface
 {
     public function create(array $data): JsonResponse
     {

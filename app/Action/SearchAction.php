@@ -5,8 +5,9 @@ namespace App\Action;
 use App\Models\CrewMember;
 use App\Models\LunarMission;
 use Illuminate\Http\JsonResponse;
+use App\Contracts\SearchInterface;
 
-class SearchAction
+class SearchAction implements SearchInterface
 {
     public function __invoke(array $data): JsonResponse
     {

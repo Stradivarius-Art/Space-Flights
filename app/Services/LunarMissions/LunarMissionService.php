@@ -5,8 +5,9 @@ namespace App\Services\LunarMissions;
 use App\Models\LunarMission;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
+use App\Contracts\LunarMissionInterface;
 
-class LunarMissionService
+class LunarMissionService implements LunarMissionInterface
 {
     private LunarMission $lunarMission;
 

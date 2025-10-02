@@ -5,16 +5,16 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Data\Auth\AuthData;
 use App\Data\Auth\LoginData;
 use App\Http\Requests\Auth\RegisterRequest;
-use App\Services\Auth\AuthService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use App\Contracts\AuthInterface;
 
 class AuthController extends Controller
 {
     public function __construct(
-        public readonly AuthService $service
+        public readonly AuthInterface $service
     ) {}
     public function register(RegisterRequest $registerRequest): JsonResponse
     {

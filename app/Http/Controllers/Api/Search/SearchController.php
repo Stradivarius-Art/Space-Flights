@@ -7,10 +7,11 @@ use App\Data\Search\SearchData;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Search\SearchRequest;
+use App\Contracts\SearchInterface;
 
 class SearchController extends Controller
 {
-    public function search(SearchRequest $request, SearchAction $action): JsonResponse
+    public function search(SearchRequest $request, SearchInterface $action): JsonResponse
     {
         $dataArray = [
             'query' => $request->input('query'),

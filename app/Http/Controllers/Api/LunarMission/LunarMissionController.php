@@ -5,13 +5,13 @@ namespace App\Http\Controllers\Api\LunarMission;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LunarMission\LunarMissionRequest;
 use App\Models\LunarMission;
-use App\Services\LunarMissions\LunarMissionService;
 use Illuminate\Http\JsonResponse;
+use App\Contracts\LunarMissionInterface;
 
 class LunarMissionController extends Controller
 {
     public function __construct(
-        public readonly LunarMissionService $service
+        public readonly LunarMissionInterface $service
     ) {}
 
     public function showFlight(): JsonResponse
